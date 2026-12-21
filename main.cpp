@@ -6,7 +6,7 @@
 
 int main() {
     auto registry = std::make_shared<OperationRegistry>();
-
+//Создаю реестр, регистрирую операции +, -, *, /, ^, %, передаю реестр в калькулятор
     // Регистрация стандартных операций
     registry->registerOperation(std::make_shared<AddOperation>());
     registry->registerOperation(std::make_shared<SubtractOperation>());
@@ -18,7 +18,7 @@ int main() {
     registry->registerOperation(std::make_shared<ModuloOperation>());
 
     Calculator calc(registry);
-
+//вывод
     std::cout << "=== Расширяемый калькулятор ===" << std::endl;
     std::cout << "Поддерживаемые операции: +, -, *, /, ^, %" << std::endl;
     std::cout << "Унарный минус поддерживается (например: -5, 2*-3, (-1)+4)" << std::endl;
@@ -28,12 +28,12 @@ int main() {
     while (true) {
         std::cout << "\n> ";
         if (!std::getline(std::cin, input) || input == "exit") {
-            break;
+            break; //читает строку, если exit - выход из калькулятора
         }
-        if (input.empty()) continue;
+        if (input.empty()) continue; //если пусто - пропускаем
 
         try {
-            double result = calc.calculate(input);
+            double result = calc.calculate(input);//считаем результат и выводим
             std::cout << "Результат: " << result << std::endl;
         } catch (const std::exception& e) {
             std::cout << "Ошибка: " << e.what() << std::endl;
